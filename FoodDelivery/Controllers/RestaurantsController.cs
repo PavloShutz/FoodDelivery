@@ -30,12 +30,30 @@ public class RestaurantsController(AppDbContext db) : ControllerBase
         return restaurant is null ? NotFound() : restaurant.ToDto();
     }
 
+    // View restaurant menu
+    // GET /api/restaurants/{id}/dishes
+    [HttpGet("{id:int}/dishes")]
+    public async Task<ActionResult<List<DishDto>>> GetDishes(int id, CancellationToken ct)
+    {
+        if (!await db.Restaurants.AnyAsync(r => r.Id == id, ct))
+        {
+            return NotFound();
+        }
+
+        return await db.Dishes
+            .Where(d => d.RestaurantId == id)
+            .OrderByDescending(d => d.Price)
+            .Select(d => d.ToDto())
+            .ToListAsync(ct);
+    }
+
     // POST /api/restaurants
     [HttpPost]
     public async Task<ActionResult<RestaurantDto>> Create(SaveRestaurantDto dto, CancellationToken ct)
     {
         var restaurant = new Restaurant
         {
+            Name = dto.Name,
             Address = dto.Address,
             MinOrderAmount = dto.MinOrderAmount,
             IsOpen = dto.IsOpen
@@ -56,6 +74,7 @@ public class RestaurantsController(AppDbContext db) : ControllerBase
             return NotFound();
         }
 
+        restaurant.Name = dto.Name;
         restaurant.Address = dto.Address;
         restaurant.MinOrderAmount = dto.MinOrderAmount;
         restaurant.IsOpen = dto.IsOpen;

@@ -69,7 +69,7 @@ public class DishesController(AppDbContext db) : ControllerBase
     }
 
     // DELETE /api/dishes/{id}
-    [HttpDelete]
+    [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         var dish = await db.Dishes.FindAsync([id], ct);
