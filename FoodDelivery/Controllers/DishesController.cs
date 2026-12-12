@@ -11,11 +11,9 @@ namespace FoodDelivery.Api.Controllers;
 [Route("api/dishes")]
 public class DishesController(AppDbContext db, IDishNameChecker checker) : ControllerBase
 {
-    private readonly AppDbContext db = db;
-
     // GET /api/dishes
     [HttpGet]
-    public async Task<ActionResult<List<DishDto>>> Get(CancellationToken ct)
+    public async Task<ActionResult<List<DishDto>>> GetAll(CancellationToken ct)
     {
         return await db.Dishes
             .OrderBy(d => d.Price)
@@ -25,6 +23,7 @@ public class DishesController(AppDbContext db, IDishNameChecker checker) : Contr
 
     // GET /api/dishes/{id}
     [HttpGet("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<DishDto>> GetById(int id, CancellationToken ct)
     {
         var dish = await db.Dishes.FindAsync([id], ct);
@@ -38,6 +37,7 @@ public class DishesController(AppDbContext db, IDishNameChecker checker) : Contr
 
     // POST /api/dishes/
     [HttpPost]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<DishDto>> Create(SaveDishDto dto, CancellationToken ct)
     {
         if (await checker.IsTakenAsync(dto.RestaurantId, dto.Name, null, ct))
@@ -62,6 +62,8 @@ public class DishesController(AppDbContext db, IDishNameChecker checker) : Contr
 
     // PUT /api/dishes/{id}
     [HttpPut("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Update(int id, SaveDishDto dto, CancellationToken ct)
     {
         var dish = await db.Dishes.FindAsync([id], ct);
@@ -88,6 +90,7 @@ public class DishesController(AppDbContext db, IDishNameChecker checker) : Contr
 
     // DELETE /api/dishes/{id}
     [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         var dish = await db.Dishes.FindAsync([id], ct);

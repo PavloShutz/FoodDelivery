@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/FoodDelivery/app.db-shm
+/FoodDelivery/app.db-wal

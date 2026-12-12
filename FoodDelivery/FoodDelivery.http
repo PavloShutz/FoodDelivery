@@ -1,6 +1,1 @@
 @FoodDelivery_HostAddress = http://localhost:5194
-
-GET {{FoodDelivery_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

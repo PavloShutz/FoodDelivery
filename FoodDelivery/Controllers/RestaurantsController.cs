@@ -10,8 +10,6 @@ namespace FoodDelivery.Api.Controllers;
 [Route("api/restaurants")]
 public class RestaurantsController(AppDbContext db) : ControllerBase
 {
-    private readonly AppDbContext db = db;
-
     // GET /api/restaurants
     [HttpGet]
     public async Task<ActionResult<List<RestaurantDto>>> GetAll(CancellationToken ct)
@@ -24,6 +22,7 @@ public class RestaurantsController(AppDbContext db) : ControllerBase
 
     // GET /api/restaurants/{id}
     [HttpGet("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<RestaurantDto>> GetById(int id, CancellationToken ct)
     {
         var restaurant = await db.Restaurants.FindAsync([id], ct);
@@ -33,6 +32,7 @@ public class RestaurantsController(AppDbContext db) : ControllerBase
     // View restaurant menu
     // GET /api/restaurants/{id}/dishes
     [HttpGet("{id:int}/dishes")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<List<DishDto>>> GetDishes(int id, CancellationToken ct)
     {
         if (!await db.Restaurants.AnyAsync(r => r.Id == id, ct))
@@ -77,6 +77,7 @@ public class RestaurantsController(AppDbContext db) : ControllerBase
 
     // PUT /api/restaurants/{id}
     [HttpPut("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Update(int id, SaveRestaurantDto dto, CancellationToken ct)
     {
         var restaurant = await db.Restaurants.FindAsync([id], ct);
@@ -95,6 +96,7 @@ public class RestaurantsController(AppDbContext db) : ControllerBase
 
     // DELETE /api/restaurants/{id}
     [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         var restaurant = await db.Restaurants.FindAsync([id], ct);
