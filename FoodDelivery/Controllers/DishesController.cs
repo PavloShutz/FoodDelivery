@@ -39,9 +39,20 @@ public class DishesController(AppDbContext db) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<DishDto>> Create(SaveDishDto dto, CancellationToken ct)
     {
-        var dish = new Dish { 
-            RestaurantId = dto.RestaurantId, Name = dto.Name, Description = dto.Description,
-            Price = dto.Price, WeightGrams = dto.WeightGrams, IsAvailable = dto.IsAvailable
+        if (await db.Dishes.AnyAsync(d => d.RestaurantId == dto.RestaurantId && d.Name == dto.Name, ct))
+        {
+            return Problem(statusCode: StatusCodes.Status409Conflict,
+                detail: "У цьому ресторані вже є страва з такою назвою.");
+        }
+
+        var dish = new Dish
+        {
+            RestaurantId = dto.RestaurantId,
+            Name = dto.Name,
+            Description = dto.Description,
+            Price = dto.Price,
+            WeightGrams = dto.WeightGrams,
+            IsAvailable = dto.IsAvailable
         };
         db.Dishes.Add(dish);
         await db.SaveChangesAsync(ct);
@@ -56,6 +67,12 @@ public class DishesController(AppDbContext db) : ControllerBase
         if (dish is null)
         {
             return NotFound();
+        }
+
+        if (await db.Dishes.AnyAsync(d => d.RestaurantId == dto.RestaurantId && d.Name == dto.Name && d.Id != id, ct))
+        {
+            return Problem(statusCode: StatusCodes.Status409Conflict,
+                detail: "У цьому ресторані вже є страва з такою назвою.");
         }
 
         dish.RestaurantId = dto.RestaurantId;
