@@ -47,6 +47,17 @@ public class RestaurantsController(AppDbContext db) : ControllerBase
             .ToListAsync(ct);
     }
 
+    // GET /api/restaurants/open
+    [HttpGet("open")]
+    public async Task<ActionResult<List<RestaurantDto>>> GetOpen(CancellationToken ct)
+    {
+        return await db.Restaurants
+            .Where(r => r.IsOpen)
+            .OrderBy(r => r.MinOrderAmount)
+            .Select(r => r.ToDto())
+            .ToListAsync(ct);
+    }
+
     // POST /api/restaurants
     [HttpPost]
     public async Task<ActionResult<RestaurantDto>> Create(SaveRestaurantDto dto, CancellationToken ct)

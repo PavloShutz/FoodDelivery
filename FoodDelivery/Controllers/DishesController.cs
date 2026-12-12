@@ -1,4 +1,5 @@
-﻿using FoodDelivery.Api.Dtos;
+﻿using FoodDelivery.Api.DIs;
+using FoodDelivery.Api.Dtos;
 using FoodDelivery.DAL.Data;
 using FoodDelivery.DAL.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,7 @@ namespace FoodDelivery.Api.Controllers;
 
 [ApiController]
 [Route("api/dishes")]
-public class DishesController(AppDbContext db) : ControllerBase
+public class DishesController(AppDbContext db, IDishNameChecker checker) : ControllerBase
 {
     private readonly AppDbContext db = db;
 
@@ -39,7 +40,7 @@ public class DishesController(AppDbContext db) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<DishDto>> Create(SaveDishDto dto, CancellationToken ct)
     {
-        if (await db.Dishes.AnyAsync(d => d.RestaurantId == dto.RestaurantId && d.Name == dto.Name, ct))
+        if (await checker.IsTakenAsync(dto.RestaurantId, dto.Name, null, ct))
         {
             return Problem(statusCode: StatusCodes.Status409Conflict,
                 detail: "У цьому ресторані вже є страва з такою назвою.");
@@ -69,7 +70,7 @@ public class DishesController(AppDbContext db) : ControllerBase
             return NotFound();
         }
 
-        if (await db.Dishes.AnyAsync(d => d.RestaurantId == dto.RestaurantId && d.Name == dto.Name && d.Id != id, ct))
+        if (await checker.IsTakenAsync(dto.RestaurantId, dto.Name, id, ct))
         {
             return Problem(statusCode: StatusCodes.Status409Conflict,
                 detail: "У цьому ресторані вже є страва з такою назвою.");

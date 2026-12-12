@@ -1,3 +1,4 @@
+using FoodDelivery.Api.DIs;
 using FoodDelivery.DAL.Data;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -16,6 +17,7 @@ public static class Program
         builder.Services.AddProblemDetails();
         builder.Services.AddDbContext<AppDbContext>(options =>
             options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+        builder.Services.AddScoped<IDishNameChecker, DishNameChecker>();
 
         var app = builder.Build();
 
