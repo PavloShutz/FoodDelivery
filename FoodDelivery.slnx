@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="FoodDelivery.DAL/FoodDelivery.DAL.csproj" />
+  <Project Path="FoodDelivery.LoadTests/FoodDelivery.LoadTests.csproj" Id="7e610886-0247-4c46-b85d-b328a3e00ef5" />
   <Project Path="FoodDelivery/FoodDelivery.Api.csproj" />
+  <Project Path="FoodDelivery.Tests/FoodDelivery.Tests.csproj" />
 </Solution>
