@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace FoodDelivery.Api.Dtos;
+namespace FoodDelivery.BLL.Common;
 
 public class PageQuery
 {

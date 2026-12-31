@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+using FoodDelivery.BLL.Common;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +16,9 @@ public class AppExceptionHandler(
     {
         var (status, title) = exception switch
         {
+            ValidationException => (StatusCodes.Status400BadRequest, "Некоректні дані"),
             NotFoundException => (StatusCodes.Status404NotFound, "Запис не знайдено"),
+            ForbiddenException => (StatusCodes.Status403Forbidden, "Доступ заборонено"),
             ConflictException => (StatusCodes.Status409Conflict, "Конфлікт зі станом даних"),
             BusinessRuleException => (StatusCodes.Status422UnprocessableEntity, "Порушено правило предметної області"),
             _ => (StatusCodes.Status500InternalServerError, "Внутрішня помилка сервера"),

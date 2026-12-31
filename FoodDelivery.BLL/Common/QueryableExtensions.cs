@@ -1,7 +1,6 @@
-using FoodDelivery.Api.Dtos;
 using Microsoft.EntityFrameworkCore;
 
-namespace FoodDelivery.Api.Extensions;
+namespace FoodDelivery.BLL.Common;
 
 public static class QueryableExtensions
 {

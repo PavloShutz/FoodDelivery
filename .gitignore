@@ -363,3 +363,5 @@ MigrationBackup/
 FodyWeavers.xsd
 /FoodDelivery/app.db-shm
 /FoodDelivery/app.db-wal
+/Звіт_ПР6_Варіант4_Щуцький.docx
+/FoodDelivery/rate_limit_metrics.csv

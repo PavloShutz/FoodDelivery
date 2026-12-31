@@ -1,7 +1,8 @@
 using System.ComponentModel.DataAnnotations;
+using FoodDelivery.BLL.Common;
 using FoodDelivery.DAL.Entities;
 
-namespace FoodDelivery.Api.Dtos;
+namespace FoodDelivery.BLL.Dtos;
 
 public record OrderListItemDto(
     int Id,
@@ -38,7 +39,7 @@ public class OrderQuery : PageQuery
 }
 
 public record CreateOrderDto(
-    [Range(1, int.MaxValue)] int CustomerId,
+    [Range(1, int.MaxValue)] int? CustomerId = null,
     [StringLength(200, MinimumLength = 5)] string? DeliveryAddress = null) : IValidatableObject
 {
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
+using FoodDelivery.BLL.Common;
 
-namespace FoodDelivery.Api.Dtos;
+namespace FoodDelivery.BLL.Dtos;
 
 public record DishListItemDto(
     int Id,
